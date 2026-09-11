@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletín de Psicología - Vida Consciente</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Boletín de Psicología - Vida Consciente">
+    <meta property="og:description" content="Una selección de temas de actualidad en salud mental, infancia y bienestar, comentados con rigor científico y calidez humana.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1758273241086-f3585ef8c2f8?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://sandramarcelayepes.com/boletin-psicologia.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-purple: #7a5c76;
+            --dark-purple: #5c4358;
+            --light-purple: #c3a6c0;
+            --accent-gold: #d4ae73;
+            --bg-light: #fcf9f5;
+            --text-dark: #2c2c2c;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-purple);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-purple);
+        }
+
+        .reveal-title {
+            opacity: 0;
+            transform: translateX(-28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-title.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- Header / Navbar --- */
+        header {
+            padding: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+        }
+
+        .logo h1 {
+            font-size: 1.2rem;
+            color: var(--primary-purple);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        .logo span {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            color: gray;
+            letter-spacing: 1px;
+        }
+
+        /* --- Menú hamburguesa --- */
+        .menu-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 32px;
+            height: 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--primary-purple);
+            border-radius: 2px;
+        }
+
+        .side-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(44,28,41,0.45);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            z-index: 350;
+        }
+
+        .side-menu-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 100%;
+            height: 100%;
+            background: white;
+            box-shadow: -10px 0 35px rgba(0,0,0,0.15);
+            z-index: 400;
+            padding: 90px 35px 35px;
+            transition: right 0.35s ease;
+        }
+
+        .side-menu.open {
+            right: 0;
+        }
+
+        .side-menu-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 1.8rem;
+            line-height: 1;
+            background: none;
+            border: none;
+            color: var(--dark-purple);
+            cursor: pointer;
+        }
+
+        .side-menu ul {
+            list-style: none;
+        }
+
+        .side-menu li {
+            margin-bottom: 24px;
+        }
+
+        .side-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            transition: color 0.2s;
+        }
+
+        .side-menu a:hover {
+            color: var(--primary-purple);
+        }
+
+        /* --- Barra de temas (cross-fade) --- */
+        .topic-banner {
+            width: 100%;
+            height: 4.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-banner-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-weight: 600;
+            font-size: 1.7rem;
+            color: white;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            transition: opacity 1.1s ease-in-out, background-color 1.1s ease-in-out;
+        }
+
+        .topic-banner-text.is-active {
+            opacity: 1;
+        }
+
+        .topic-1 { background-color: #9B7FD4; }
+        .topic-2 { background-color: #E8809C; }
+        .topic-3 { background-color: #4FB8A0; }
+
+        /* --- Hero del boletín --- */
+        .newsletter-hero {
+            padding: 70px 0 50px;
+            text-align: center;
+            background: radial-gradient(circle at center, #fff, var(--bg-light));
+        }
+
+        .newsletter-hero .author-tag {
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .newsletter-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 18px;
+        }
+
+        .newsletter-hero p {
+            max-width: 640px;
+            margin: 0 auto;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        /* --- Grid de noticias --- */
+        .noticias-section {
+            padding: 40px 0 90px;
+        }
+
+        .noticias-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .noticia-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(92,67,88,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .noticia-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(122,92,118,0.15);
+        }
+
+        .noticia-card:nth-child(6n+1) { background-color: #F1EAFB; }
+        .noticia-card:nth-child(6n+2) { background-color: #FDEBEF; }
+        .noticia-card:nth-child(6n+3) { background-color: #E8F7F2; }
+        .noticia-card:nth-child(6n+4) { background-color: #FDF3E3; }
+        .noticia-card:nth-child(6n+5) { background-color: #E7F0FB; }
+        .noticia-card:nth-child(6n+6) { background-color: #FBEFF4; }
+
+        .noticia-card-img {
+            height: 190px;
+            overflow: hidden;
+        }
+
+        .noticia-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .noticia-card:hover .noticia-card-img img {
+            transform: scale(1.06);
+        }
+
+        .noticia-card-top {
+            padding: 20px 22px 0;
+        }
+
+        .noticia-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-purple);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .noticia-card-top h3 {
+            font-size: 1.1rem;
+            line-height: 1.35;
+        }
+
+        .noticia-card-body {
+            padding: 14px 22px 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .noticia-card-body p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .noticia-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-purple);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: gap 0.2s, color 0.2s;
+        }
+
+        .noticia-link:hover {
+            gap: 13px;
+            color: var(--dark-purple);
+        }
+
+        .share-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .share-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-instagram { background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); }
+
+        /* --- CTA suscripción --- */
+        .suscribete-section {
+            background-color: var(--light-purple);
+            background-image: linear-gradient(135deg, var(--light-purple) 0%, #e2cce0 100%);
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .suscribete-section h2 {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .suscribete-section p {
+            color: rgba(255,255,255,0.85);
+            max-width: 560px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-whatsapp-cta {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            padding: 14px 34px;
+            font-size: 1rem;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            animation: whatsappColorCycle 9s ease-in-out infinite, attentionPulse 10s ease-in-out infinite;
+        }
+
+        .btn-whatsapp-cta::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 0%;
+            background-color: #4FB8A0;
+            border-radius: 50% 50% 0 0 / 14px 14px 0 0;
+            transition: height 0.55s ease;
+            z-index: -1;
+        }
+
+        .btn-whatsapp-cta:hover {
+            animation-play-state: paused;
+        }
+
+        .btn-whatsapp-cta:hover::before {
+            height: 100%;
+            border-radius: 0;
+        }
+
+        @keyframes whatsappColorCycle {
+            0%, 28% { background-color: #9B7FD4; }
+            38%, 61% { background-color: #E8809C; }
+            71%, 94% { background-color: #4FB8A0; }
+            100% { background-color: #9B7FD4; }
+        }
+
+        @keyframes attentionPulse {
+            0%, 92%, 100% { transform: translateY(0) scale(1); }
+            95% { transform: translateY(-4px) scale(1.03); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark-purple);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .footer-title h2 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-style: italic;
+            color: #e5d3e2;
+            margin-bottom: 14px;
+        }
+
+        .footer-title p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .footer-title .footer-signature {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-pillars h3, .footer-col h4 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: var(--font-sans);
+        }
+
+        .footer-pillars ul, .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-pillars li, .footer-col li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 15px;
+            font-size: 0.9rem;
+        }
+
+        .footer-pillars li::before, .footer-col li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+        }
+
+        .footer-col a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .footer-contact p {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .footer-contact p i {
+            color: var(--accent-gold);
+            margin-top: 3px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 45px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.45);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        @media (max-width: 900px) {
+            .noticias-grid {
+                display: flex;
+                grid-template-columns: none;
+                overflow-x: auto;
+                scroll-snap-type: x proximity;
+                -webkit-overflow-scrolling: touch;
+                gap: 20px;
+                padding-bottom: 10px;
+                margin: 0 -20px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .noticias-grid::-webkit-scrollbar {
+                display: none;
+            }
+            .noticia-card {
+                flex: 0 0 88%;
+                scroll-snap-align: center;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                text-align: left;
+            }
+            .newsletter-hero h1 {
+                font-size: 2.1rem;
+            }
+            .side-menu {
+                width: 85%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <span>Sandra Marcela Yepes</span>
+                <h1>Vida Consciente</h1>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="side-menu-overlay" id="sideMenuOverlay"></div>
+    <nav class="side-menu" id="sideMenu">
+        <button class="side-menu-close" id="sideMenuClose" aria-label="Cerrar menú">&times;</button>
+        <ul>
+            <li><a href="index.html#inicio" class="side-menu-link">Inicio</a></li>
+            <li><a href="index.html#acompanamiento" class="side-menu-link">Acompañamiento</a></li>
+            <li><a href="index.html#playlist" class="side-menu-link">Playlist Consciente</a></li>
+            <li><a href="index.html#musicoterapia" class="side-menu-link">Músico Terapia</a></li>
+            <li><a href="index.html#articulos" class="side-menu-link">Artículos</a></li>
+            <li><a href="#noticias" class="side-menu-link">Boletín</a></li>
+            <li><a href="index.html#contacto" class="side-menu-link">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <div class="topic-banner">
+        <span class="topic-banner-text topic-1 is-active">Salud Mental</span>
+        <span class="topic-banner-text topic-2">Infancia y Autismo</span>
+        <span class="topic-banner-text topic-3">Bienestar Diario</span>
+    </div>
+
+    <section class="newsletter-hero container">
+        <span class="author-tag">Sandra Marcela Comparte</span>
+        <h1 class="reveal-title">Boletín de Psicología</h1>
+        <p>Una selección de temas de actualidad en salud mental, infancia y bienestar, comentados con rigor científico y calidez humana para que entiendas mejor lo que vives, lo que sienten los tuyos y cómo acompañarlos.</p>
+    </section>
+
+    <section class="noticias-section container" id="noticias">
+        <div class="noticias-grid">
+
+            <div class="noticia-card">
+                <div class="noticia-card-img">
+                    <img src="https://images.unsplash.com/photo-1758273241086-f3585ef8c2f8?auto=format&fit=crop&w=600&q=60" alt="Sesión de terapia psicológica" loading="lazy">
+                </div>
+                <div class="noticia-card-top">
+                    <span class="noticia-tag">Terapia · Salud Mental</span>
+                    <h3 class="reveal-title">Crece la demanda de terapia online: lo que muestran los estudios recientes</h3>
+                </div>
+                <div class="noticia-card-body">
+                    <p>Cada vez más personas eligen la terapia virtual por su flexibilidad y accesibilidad. Te contamos qué dice la evidencia sobre su efectividad frente a la terapia presencial y cuándo conviene cada modalidad.</p>
+                    <a href="#suscribete" class="noticia-link">Conversemos sobre esto <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="noticia-card">
+                <div class="noticia-card-img">
+                    <img src="https://images.unsplash.com/photo-1776057441567-ac16f7b9dd6f?auto=format&fit=crop&w=600&q=60" alt="Manos conectando piezas de rompecabezas de colores, símbolo del autismo" loading="lazy">
+                </div>
+                <div class="noticia-card-top">
+                    <span class="noticia-tag">Autismo · Neurodiversidad</span>
+                    <h3 class="reveal-title">Avances recientes en la comprensión del espectro autista</h3>
+                </div>
+                <div class="noticia-card-body">
+                    <p>La mirada sobre el autismo ha cambiado: hoy se habla de neurodiversidad más que de déficit. Repasamos qué aportan los enfoques actuales para el diagnóstico temprano y el acompañamiento familiar.</p>
+                    <a href="#suscribete" class="noticia-link">Conversemos sobre esto <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="noticia-card">
+                <div class="noticia-card-img">
+                    <img src="https://images.unsplash.com/photo-1533222535026-754c501569dd?auto=format&fit=crop&w=600&q=60" alt="Niños jugando en el pasto" loading="lazy">
+                </div>
+                <div class="noticia-card-top">
+                    <span class="noticia-tag">Infancia · Juego</span>
+                    <h3 class="reveal-title">El juego libre como herramienta terapéutica en la infancia</h3>
+                </div>
+                <div class="noticia-card-body">
+                    <p>El juego no es solo diversión: es el lenguaje natural de los niños para procesar emociones. Exploramos por qué el juego libre y guiado es clave en el desarrollo emocional y en muchas intervenciones infantiles.</p>
+                    <a href="#suscribete" class="noticia-link">Conversemos sobre esto <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="noticia-card">
+                <div class="noticia-card-img">
+                    <img src="https://images.unsplash.com/photo-1439920120577-eb3a83c16dd7?auto=format&fit=crop&w=600&q=60" alt="Padre e hijo tomados de la mano" loading="lazy">
+                </div>
+                <div class="noticia-card-top">
+                    <span class="noticia-tag">Crianza · Apego</span>
+                    <h3 class="reveal-title">Apego seguro: la base emocional que todo niño necesita</h3>
+                </div>
+                <div class="noticia-card-body">
+                    <p>La forma en que respondemos a las emociones de un niño moldea su seguridad emocional futura. Hablamos de qué es el apego seguro y de pequeños gestos cotidianos que lo fortalecen.</p>
+                    <a href="#suscribete" class="noticia-link">Conversemos sobre esto <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="noticia-card">
+                <div class="noticia-card-img">
+                    <img src="https://images.unsplash.com/photo-1551847677-dc82d764e1eb?auto=format&fit=crop&w=600&q=60" alt="Persona en sesión de acompañamiento psicológico" loading="lazy">
+                </div>
+                <div class="noticia-card-top">
+                    <span class="noticia-tag">Bienestar · Autocuidado</span>
+                    <h3 class="reveal-title">Pequeños hábitos, grandes cambios: la ciencia del autocuidado diario</h3>
+                </div>
+                <div class="noticia-card-body">
+                    <p>No se necesitan grandes cambios para cuidar la salud mental: rutinas de sueño, pausas conscientes y límites claros marcan una diferencia real. Te contamos por dónde empezar.</p>
+                    <a href="#suscribete" class="noticia-link">Conversemos sobre esto <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="noticia-card">
+                <div class="noticia-card-img">
+                    <img src="https://images.unsplash.com/photo-1761506829234-68f3b090fef2?auto=format&fit=crop&w=600&q=60" alt="Mujer leyendo tranquila al aire libre" loading="lazy">
+                </div>
+                <div class="noticia-card-top">
+                    <span class="noticia-tag">Mindfulness · Desconexión</span>
+                    <h3 class="reveal-title">Desconexión digital: por qué tu mente necesita pausas reales</h3>
+                </div>
+                <div class="noticia-card-body">
+                    <p>El exceso de pantallas y notificaciones satura la atención y el ánimo. Compartimos qué dice la psicología actual sobre la desconexión digital y cómo aplicarla sin culpa ni todo o nada.</p>
+                    <a href="#suscribete" class="noticia-link">Conversemos sobre esto <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="suscribete-section" id="suscribete">
+        <div class="container">
+            <h2 class="reveal-title">¿Quieres profundizar en alguno de estos temas?</h2>
+            <p>Escríbeme directamente y conversemos sobre lo que estás viviendo. También puedes preguntarme por sesiones para ti, tu pareja o tu familia.</p>
+            <a href="https://wa.me/573104402480" target="_blank" class="btn btn-whatsapp-cta"><i class="fab fa-whatsapp"></i> Escríbeme por WhatsApp</a>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-title">
+                    <h2 class="reveal-title">Apoyo y Guía para una Vida Consciente</h2>
+                    <p>Espacio de psicoterapia individual, de pareja y acompañamiento comunitario. Con rigor científico y profunda calidez humana.</p>
+                    <p class="footer-signature">Sandra Marcela Yepes — Psicoterapeuta</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="index.html#inicio">Psicoterapia Individual</a></li>
+                        <li><a href="index.html#inicio">Terapia de Pareja</a></li>
+                        <li><a href="index.html#inicio">Grupos Terapéuticos</a></li>
+                        <li><a href="index.html#musicoterapia">Musicoterapia PNL</a></li>
+                        <li><a href="index.html#inicio">Talleres Corporativos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-pillars">
+                    <h3>Nuestros Pilares</h3>
+                    <ul>
+                        <li>Prevención del Suicidio</li>
+                        <li>Manejo de Sustancias Psicoactivas</li>
+                        <li>Reducción de Daño</li>
+                        <li>Rigor Científico y Evidencia</li>
+                        <li>Duelo y Pérdidas</li>
+                        <li>Ansiedad y Estrés</li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4>Contacto</h4>
+                    <p><i class="fab fa-whatsapp"></i> +57 310 440 2480</p>
+                    <p><i class="fas fa-clock"></i> Lun–Vie: 8am – 7pm</p>
+                    <p><i class="fas fa-globe"></i> Sesiones online disponibles para todo el mundo hispanohablante</p>
+                    <a href="https://wa.me/573104402480" target="_blank" class="btn" style="margin-top:10px;background:var(--accent-gold);color:var(--dark-purple);font-size:0.8rem;">
+                        <i class="fab fa-whatsapp"></i> Escríbeme ahora
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Vida Consciente — Sandra Marcela Yepes. Todos los derechos reservados.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/573104402480" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú hamburguesa
+        const menuToggle = document.getElementById('menuToggle');
+        const sideMenu = document.getElementById('sideMenu');
+        const sideMenuClose = document.getElementById('sideMenuClose');
+        const sideMenuOverlay = document.getElementById('sideMenuOverlay');
+
+        function openSideMenu() {
+            sideMenu.classList.add('open');
+            sideMenuOverlay.classList.add('open');
+        }
+
+        function closeSideMenu() {
+            sideMenu.classList.remove('open');
+            sideMenuOverlay.classList.remove('open');
+        }
+
+        menuToggle.addEventListener('click', openSideMenu);
+        sideMenuClose.addEventListener('click', closeSideMenu);
+        sideMenuOverlay.addEventListener('click', closeSideMenu);
+        document.querySelectorAll('.side-menu-link').forEach(link => {
+            link.addEventListener('click', closeSideMenu);
+        });
+
+        // Botones para compartir cada noticia en redes sociales
+        function addShareButtons(selector, linkSelector) {
+            document.querySelectorAll(selector).forEach(card => {
+                const linkEl = card.querySelector(linkSelector);
+                const titleEl = card.querySelector('h3');
+                if (!linkEl || !titleEl) return;
+
+                const pageUrl = new URL(linkEl.getAttribute('href'), window.location.href).href;
+                const caption = titleEl.textContent.trim() + ' — Vida Consciente, Sandra Marcela Yepes';
+
+                const networks = [
+                    { icon: 'fab fa-whatsapp', cls: 'share-whatsapp', url: 'https://wa.me/?text=' + encodeURIComponent(caption + ' ' + pageUrl) },
+                    { icon: 'fab fa-facebook-f', cls: 'share-facebook', url: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl) + '&quote=' + encodeURIComponent(caption) },
+                    { icon: 'fab fa-x-twitter', cls: 'share-twitter', url: 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(caption) + '&url=' + encodeURIComponent(pageUrl) },
+                    { icon: 'fab fa-instagram', cls: 'share-instagram', copy: true }
+                ];
+
+                const shareRow = document.createElement('div');
+                shareRow.className = 'share-row';
+
+                networks.forEach(n => {
+                    const a = document.createElement('a');
+                    a.className = 'share-btn ' + n.cls;
+                    a.innerHTML = '<i class="' + n.icon + '"></i>';
+
+                    if (n.copy) {
+                        // Instagram no permite prellenar texto vía web: copiamos el texto
+                        // y abrimos Instagram para que la persona lo pegue directamente.
+                        a.href = '#';
+                        a.setAttribute('aria-label', 'Copiar texto y abrir Instagram');
+                        a.title = 'Copiar texto y abrir Instagram';
+                        a.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const fullText = caption + ' ' + pageUrl;
+                            const openInstagram = () => window.open('https://www.instagram.com/', '_blank', 'noopener');
+                            if (navigator.clipboard && navigator.clipboard.writeText) {
+                                navigator.clipboard.writeText(fullText).then(() => {
+                                    const icon = a.querySelector('i');
+                                    icon.className = 'fas fa-check';
+                                    setTimeout(() => { icon.className = n.icon; }, 1800);
+                                    openInstagram();
+                                }).catch(openInstagram);
+                            } else {
+                                openInstagram();
+                            }
+                        });
+                    } else {
+                        a.href = n.url;
+                        a.target = '_blank';
+                        a.rel = 'noopener';
+                        a.setAttribute('aria-label', 'Compartir');
+                        a.addEventListener('click', (e) => e.stopPropagation());
+                    }
+
+                    shareRow.appendChild(a);
+                });
+
+                linkEl.insertAdjacentElement('afterend', shareRow);
+            });
+        }
+
+        addShareButtons('.noticia-card', '.noticia-link');
+
+        // Carrusel táctil en móvil: una tarjeta a la vez, deslizable con el dedo
+        // y con un umbral de arrastre bajo para pasar a la siguiente/anterior.
+        function initSwipeCarousel(gridSelector, cardSelector, autoAdvanceMs) {
+            const grid = document.querySelector(gridSelector);
+            if (!grid || !window.matchMedia('(max-width: 900px)').matches) return;
+
+            const cards = Array.from(grid.querySelectorAll(cardSelector));
+            if (!cards.length) return;
+
+            let currentIndex = 0;
+            let startScrollLeft = 0;
+            let dragging = false;
+            let autoTimer = null;
+
+            function goTo(index) {
+                currentIndex = Math.max(0, Math.min(cards.length - 1, index));
+                cards[currentIndex].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            function startAutoAdvance() {
+                if (autoTimer || !autoAdvanceMs) return;
+                autoTimer = setInterval(() => goTo((currentIndex + 1) % cards.length), autoAdvanceMs);
+            }
+
+            function stopAutoAdvance() {
+                if (autoTimer) {
+                    clearInterval(autoTimer);
+                    autoTimer = null;
+                }
+            }
+
+            grid.addEventListener('touchstart', () => {
+                dragging = true;
+                startScrollLeft = grid.scrollLeft;
+                stopAutoAdvance();
+            }, { passive: true });
+
+            grid.addEventListener('touchend', () => {
+                if (!dragging) return;
+                dragging = false;
+                const delta = grid.scrollLeft - startScrollLeft;
+                const cardWidth = cards[currentIndex].getBoundingClientRect().width;
+                const threshold = cardWidth * 0.15; // umbral bajo: ~15% del ancho de la tarjeta
+
+                // Si el desplazamiento horizontal fue mínimo, probablemente era un
+                // scroll vertical de paso: no forzamos ningún snap para no interferirlo.
+                if (delta > threshold) {
+                    goTo(currentIndex + 1);
+                } else if (delta < -threshold) {
+                    goTo(currentIndex - 1);
+                }
+                startAutoAdvance();
+            });
+
+            grid.addEventListener('touchcancel', () => {
+                dragging = false;
+                startAutoAdvance();
+            });
+
+            // El auto-avance solo corre mientras la sección está visible en pantalla,
+            // para que no "salte" solo cuando el usuario ya volvió arriba.
+            const carouselVisibilityObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) startAutoAdvance();
+                    else stopAutoAdvance();
+                });
+            }, { threshold: 0.5 });
+            carouselVisibilityObserver.observe(grid);
+        }
+
+        initSwipeCarousel('.noticias-grid', '.noticia-card', 7000);
+
+        // Barra de temas con cross-fade
+        const topicPills = document.querySelectorAll('.topic-banner-text');
+        let topicIndex = 0;
+
+        function cycleTopicPill() {
+            topicPills[topicIndex].classList.remove('is-active');
+            topicIndex = (topicIndex + 1) % topicPills.length;
+            topicPills[topicIndex].classList.add('is-active');
+        }
+
+        setInterval(cycleTopicPill, 3000);
+
+        // Aparición suave (fade + lateral) de títulos al hacer scroll
+        const revealTitles = document.querySelectorAll('.reveal-title');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        revealTitles.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
